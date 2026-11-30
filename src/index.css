@@ -3,19 +3,22 @@
 @tailwind utilities;
 
 :root {
-  --bg-ivory: #FAF7F2;
-  --bg-sandalwood: #F2EAE1;
-  --text-espresso: #241E1B;
-  --text-taupe: #6B5E57;
+  color-scheme: dark;
+  --bg-nocturne: #0E0B0A;
+  --bg-velvet: #171210;
+  --bg-atelier: #211A17;
+  --text-ivory: #F5EFE6;
+  --text-sandstone: #BFB2A3;
   --accent-sindoor: #A85548;
-  --accent-gold: #C5A059;
-  --border-hairline: #E5D9C8;
+  --accent-sindoor-glow: #E07F6E;
+  --accent-gold: #D4AF6A;
+  --border-hairline: #312723;
 }
 
 html {
   scroll-padding-top: 88px;
-  background-color: var(--bg-ivory);
-  color: var(--text-espresso);
+  background-color: var(--bg-nocturne);
+  color: var(--text-ivory);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -23,6 +26,8 @@ html {
 
 body {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-nocturne);
+  color: var(--text-ivory);
   overflow-x: hidden;
 }
 
@@ -34,11 +39,11 @@ body {
   border-bottom-right-radius: 0.375rem;
 }
 
-/* Subtle silk aura background wash */
+/* Subtle candlelight aura background wash for dark mode */
 .silk-aura {
   background-image:
-    radial-gradient(circle at 82% 20%, rgba(197, 160, 89, 0.09) 0%, transparent 45%),
-    radial-gradient(circle at 12% 75%, rgba(168, 85, 72, 0.05) 0%, transparent 40%);
+    radial-gradient(circle at 82% 22%, rgba(212, 175, 106, 0.12) 0%, transparent 48%),
+    radial-gradient(circle at 12% 78%, rgba(168, 85, 72, 0.14) 0%, transparent 45%);
 }
 
 /* Hairline editorial underline animation */
@@ -54,7 +59,7 @@ body {
   bottom: -4px;
   width: 100%;
   height: 1px;
-  background-color: var(--accent-sindoor);
+  background-color: var(--accent-gold);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
@@ -106,29 +111,30 @@ body {
   }
 }
 
-/* Custom subtle scrollbar */
+/* Dark custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF7F2;
+  background: #0E0B0A;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D6C7B3;
+  background: #3D312B;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #B9A58B;
+  background: #5B4A41;
 }
 
-/* Custom checkbox chip styling */
+/* Custom checkbox chip styling for permanent dark mode */
 .event-chip input:checked + span {
-  background-color: #241E1B;
-  color: #FAF7F2;
-  border-color: #241E1B;
+  background-color: #D4AF6A;
+  color: #0E0B0A;
+  border-color: #D4AF6A;
+  font-weight: 600;
 }
 
 .event-chip input:checked + span .event-check-icon {
@@ -137,6 +143,6 @@ body {
 }
 
 .event-chip input:focus-visible + span {
-  outline: 2px solid #A85548;
+  outline: 2px solid #D4AF6A;
   outline-offset: 2px;
 }

@@ -9,7 +9,7 @@ export default function PackagesSection({ onSelectPackage }) {
     <section
       id="packages"
       ref={sectionRef}
-      className={`py-20 sm:py-24 lg:py-28 bg-ivory reveal-section ${
+      className={`py-20 sm:py-24 lg:py-28 bg-nocturne reveal-section ${
         isVisible ? 'is-visible' : ''
       }`}
     >
@@ -17,15 +17,15 @@ export default function PackagesSection({ onSelectPackage }) {
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-14">
           <div className="inline-flex items-center gap-2.5">
             <span className="h-px w-6 bg-templegold" />
-            <span className="text-[11px] uppercase tracking-[0.22em] text-templegold-deep font-semibold">
+            <span className="text-[11px] uppercase tracking-[0.22em] text-templegold font-semibold">
               Multi-Event Bridal Collections
             </span>
             <span className="h-px w-6 bg-templegold" />
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-espresso leading-tight">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-ivory leading-tight">
             Transparent Collections for Every Wedding Rhythm
           </h2>
-          <p className="text-sm sm:text-base text-taupe leading-relaxed">
+          <p className="text-sm sm:text-base text-sandstone leading-relaxed">
             Every collection is personally led by {STUDIO_CONFIG.leadArtist} and includes our full
             luxury sanitation protocol, customized skin prep, and dedicated draping artist.
           </p>
@@ -37,12 +37,12 @@ export default function PackagesSection({ onSelectPackage }) {
               key={pkg.id}
               className={
                 pkg.popular
-                  ? 'relative bg-sandalwood/75 border-2 border-templegold rounded-2xl p-8 flex flex-col justify-between shadow-editorial'
-                  : 'bg-ivory border border-hairline rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 hover:border-templegold/70 hover:shadow-card'
+                  ? 'relative bg-atelier border-2 border-templegold rounded-2xl p-8 flex flex-col justify-between shadow-editorial'
+                  : 'bg-velvet border border-hairline rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 hover:border-templegold/60 hover:shadow-card'
               }
             >
               {pkg.popular && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-espresso text-ivory border border-templegold px-4 py-1 rounded-full text-[10px] font-semibold uppercase tracking-[0.2em] whitespace-nowrap">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-templegold text-nocturne px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] whitespace-nowrap shadow-sm">
                   Most Popular Suite
                 </div>
               )}
@@ -50,35 +50,37 @@ export default function PackagesSection({ onSelectPackage }) {
               <div>
                 <p
                   className={`text-[11px] uppercase tracking-[0.2em] font-semibold mb-2 ${
-                    pkg.popular ? 'text-templegold-deep pt-1' : 'text-taupe'
+                    pkg.popular ? 'text-templegold pt-1' : 'text-sandstone'
                   }`}
                 >
                   {pkg.label}
                 </p>
-                <h3 className="font-serif text-3xl font-medium text-espresso mb-2">{pkg.name}</h3>
-                <p className="text-sm text-taupe mb-6">{pkg.subtitle}</p>
+                <h3 className="font-serif text-3xl font-medium text-ivory mb-2">{pkg.name}</h3>
+                <p className="text-sm text-sandstone mb-6">{pkg.subtitle}</p>
 
                 <div
                   className={`pb-6 mb-6 border-b ${
                     pkg.popular ? 'border-templegold/35' : 'border-hairline'
                   }`}
                 >
-                  <span className="text-xs uppercase tracking-wider text-taupe block">Starting at</span>
-                  <span className="font-serif text-4xl font-semibold text-espresso">{pkg.price}</span>
+                  <span className="text-xs uppercase tracking-wider text-sandstone block">
+                    Starting at
+                  </span>
+                  <span className="font-serif text-4xl font-semibold text-ivory">{pkg.price}</span>
                 </div>
 
-                <ul className="space-y-3.5 text-sm text-espresso/90">
+                <ul className="space-y-3.5 text-sm text-ivory/90">
                   {pkg.features.map((feat, idx) => (
                     <li key={idx} className="flex items-start gap-3">
                       <Check
-                        className="w-4 h-4 text-sindoor shrink-0 mt-0.5"
+                        className="w-4 h-4 text-templegold shrink-0 mt-0.5"
                         strokeWidth={2}
                         aria-hidden="true"
                       />
                       <span>
                         {feat.strong ? (
                           <>
-                            <strong>{feat.prefix}</strong>
+                            <strong className="text-ivory">{feat.prefix}</strong>
                             {feat.text}
                           </>
                         ) : (
@@ -101,8 +103,8 @@ export default function PackagesSection({ onSelectPackage }) {
                 }
                 className={
                   pkg.popular
-                    ? 'package-select-btn mt-8 w-full py-3.5 px-6 rounded-full bg-sindoor hover:bg-sindoor-hover text-white text-xs font-semibold uppercase tracking-[0.16em] transition-all shadow-sm hover:shadow-md cursor-pointer'
-                    : 'package-select-btn mt-8 w-full py-3.5 px-6 rounded-full border border-espresso/30 hover:border-espresso hover:bg-espresso hover:text-ivory text-espresso text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer'
+                    ? 'package-select-btn mt-8 w-full py-3.5 px-6 rounded-full bg-sindoor hover:bg-sindoor-hover text-white text-xs font-semibold uppercase tracking-[0.16em] border border-templegold/35 transition-all shadow-sm hover:shadow-md cursor-pointer'
+                    : 'package-select-btn mt-8 w-full py-3.5 px-6 rounded-full border border-templegold/45 hover:border-templegold hover:bg-templegold hover:text-nocturne text-ivory text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer'
                 }
               >
                 {pkg.ctaLabel}
@@ -111,7 +113,7 @@ export default function PackagesSection({ onSelectPackage }) {
           ))}
         </div>
 
-        <p className="text-center text-sm text-taupe mt-10 font-medium">
+        <p className="text-center text-sm text-sandstone mt-10 font-medium">
           Bespoke packages available for family/bridesmaid styling and outstation/destination
           weddings.
         </p>

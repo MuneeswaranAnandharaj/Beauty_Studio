@@ -33,10 +33,10 @@ export default function App() {
   }
 
   return (
-    <>
+    <div className="min-h-screen bg-nocturne text-ivory">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-espresso focus:text-ivory focus:px-4 focus:py-2 focus:text-xs focus:uppercase focus:tracking-widest"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-templegold focus:text-nocturne focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-widest"
       >
         Skip to content
       </a>
@@ -59,6 +59,6 @@ export default function App() {
       </main>
 
       <Footer />
-    </>
+    </div>
   );
 }

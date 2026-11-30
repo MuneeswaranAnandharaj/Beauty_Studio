@@ -27,7 +27,9 @@ export default function LookbookSection({ onInquireLook }) {
       if (e.key === 'Escape') {
         closeLightbox();
       } else if (e.key === 'ArrowLeft') {
-        setLightboxIdx((prev) => (prev === null ? null : (prev - 1 + visibleLooks.length) % visibleLooks.length));
+        setLightboxIdx((prev) =>
+          prev === null ? null : (prev - 1 + visibleLooks.length) % visibleLooks.length
+        );
       } else if (e.key === 'ArrowRight') {
         setLightboxIdx((prev) => (prev === null ? null : (prev + 1) % visibleLooks.length));
       }
@@ -78,7 +80,7 @@ export default function LookbookSection({ onInquireLook }) {
       <section
         id="lookbook"
         ref={sectionRef}
-        className={`py-20 sm:py-24 lg:py-28 bg-ivory reveal-section ${
+        className={`py-20 sm:py-24 lg:py-28 bg-nocturne reveal-section ${
           isVisible ? 'is-visible' : ''
         }`}
       >
@@ -87,21 +89,21 @@ export default function LookbookSection({ onInquireLook }) {
             <div className="max-w-2xl space-y-3">
               <div className="inline-flex items-center gap-2.5">
                 <span className="h-px w-6 bg-templegold" />
-                <span className="text-[11px] uppercase tracking-[0.22em] text-templegold-deep font-semibold">
-                  Curated Bridal Lookbook
+                <span className="text-[11px] uppercase tracking-[0.22em] text-templegold font-semibold">
+                  Curated 4K Bridal Lookbook
                 </span>
               </div>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-espresso leading-tight">
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-ivory leading-tight">
                 Every Ceremony, Its Own Quiet Radiance
               </h2>
-              <p className="text-sm sm:text-base text-taupe leading-relaxed">
+              <p className="text-sm sm:text-base text-sandstone leading-relaxed">
                 From dawn temple muhurthams in heavy heirloom silks to candlelit sangeet glamour and
                 reception couture—explore how skin-first artistry adapts to every light, fabric, and
-                ritual.
+                ritual in ultra-crisp 4K detail.
               </p>
             </div>
 
-            <p id="lookbook-count" className="text-xs uppercase tracking-[0.18em] text-taupe font-medium lg:pb-1">
+            <p id="lookbook-count" className="text-xs uppercase tracking-[0.18em] text-sandstone font-medium lg:pb-1">
               Showing {visibleLooks.length} Signature {visibleLooks.length === 1 ? 'Look' : 'Looks'}
             </p>
           </div>
@@ -125,8 +127,8 @@ export default function LookbookSection({ onInquireLook }) {
                   }}
                   className={`lookbook-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-[13px] font-medium border transition-all duration-200 cursor-pointer ${
                     isSelected
-                      ? 'bg-espresso text-ivory border-espresso'
-                      : 'bg-transparent text-espresso border-hairline hover:border-templegold hover:bg-sandalwood/70'
+                      ? 'bg-templegold text-nocturne border-templegold font-semibold'
+                      : 'bg-atelier/50 text-ivory border-hairline hover:border-templegold hover:bg-atelier'
                   }`}
                 >
                   {cat.label}
@@ -151,7 +153,7 @@ export default function LookbookSection({ onInquireLook }) {
                     aria-label={`Inspect ${item.title} bridal look`}
                   >
                     <div
-                      className={`relative ${frameClass} overflow-hidden border border-hairline bg-sandalwood aspect-[4/5] shadow-sm transition-shadow duration-300 group-hover:shadow-editorial`}
+                      className={`relative ${frameClass} overflow-hidden border border-hairline bg-velvet aspect-[4/5] shadow-sm transition-all duration-300 group-hover:border-templegold/60 group-hover:shadow-editorial`}
                     >
                       <img
                         src={item.image}
@@ -159,22 +161,25 @@ export default function LookbookSection({ onInquireLook }) {
                         loading="lazy"
                         className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-espresso/60 via-espresso/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+                      <div className="absolute inset-0 bg-gradient-to-t from-nocturne/85 via-nocturne/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-5">
                         <span className="inline-flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-ivory">
-                          <span>View Bridal Breakdown</span>
-                          <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                          <span>View 4K Breakdown</span>
+                          <ArrowRight className="w-3.5 h-3.5 text-templegold" strokeWidth={1.75} aria-hidden="true" />
+                        </span>
+                        <span className="text-[10px] uppercase tracking-[0.2em] px-2.5 py-1 rounded-full bg-nocturne/80 border border-templegold/50 text-templegold font-semibold">
+                          4K UHD
                         </span>
                       </div>
                     </div>
 
                     <div className="pt-4 space-y-1.5">
-                      <span className="inline-block text-[10px] uppercase tracking-[0.18em] text-templegold-deep font-semibold">
+                      <span className="inline-block text-[10px] uppercase tracking-[0.18em] text-templegold font-semibold">
                         {item.categoryLabel}
                       </span>
-                      <h3 className="font-serif text-xl font-medium text-espresso group-hover:text-sindoor transition-colors leading-snug">
+                      <h3 className="font-serif text-xl font-medium text-ivory group-hover:text-templegold transition-colors leading-snug">
                         {item.title}
                       </h3>
-                      <p className="text-xs sm:text-[13px] text-taupe leading-relaxed">
+                      <p className="text-xs sm:text-[13px] text-sandstone leading-relaxed">
                         {item.caption}
                       </p>
                     </div>
@@ -194,21 +199,21 @@ export default function LookbookSection({ onInquireLook }) {
           aria-modal="true"
           aria-labelledby="lightbox-title"
         >
-          <div onClick={closeLightbox} className="fixed inset-0 bg-espresso/80 backdrop-blur-sm" />
+          <div onClick={closeLightbox} className="fixed inset-0 bg-black/85 backdrop-blur-sm" />
 
-          <div className="relative z-10 w-full max-w-4xl bg-ivory border border-hairline rounded-2xl overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12 max-h-[92vh]">
+          <div className="relative z-10 w-full max-w-5xl bg-velvet border border-templegold/35 rounded-2xl overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12 max-h-[92vh]">
             <button
               ref={closeBtnRef}
               id="lightbox-close"
               type="button"
               onClick={closeLightbox}
               aria-label="Close lookbook modal"
-              className="absolute top-3.5 right-3.5 z-20 w-10 h-10 rounded-full bg-ivory/90 border border-hairline text-espresso hover:bg-espresso hover:text-ivory flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-3.5 right-3.5 z-20 w-10 h-10 rounded-full bg-atelier/90 border border-hairline text-ivory hover:bg-templegold hover:text-nocturne flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" strokeWidth={1.6} aria-hidden="true" />
             </button>
 
-            <div className="md:col-span-7 bg-sandalwood relative aspect-[4/5] md:aspect-auto md:min-h-[500px] max-h-[54vh] md:max-h-[88vh]">
+            <div className="md:col-span-7 bg-nocturne relative aspect-[4/5] md:aspect-auto md:min-h-[520px] max-h-[54vh] md:max-h-[88vh]">
               <img
                 id="lightbox-img"
                 src={activeLook.image}
@@ -221,7 +226,7 @@ export default function LookbookSection({ onInquireLook }) {
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous bridal look"
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-ivory/90 border border-hairline text-espresso hover:bg-ivory flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-nocturne/85 border border-templegold/45 text-ivory hover:bg-templegold hover:text-nocturne flex items-center justify-center shadow-sm transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
               </button>
@@ -230,7 +235,7 @@ export default function LookbookSection({ onInquireLook }) {
                 type="button"
                 onClick={handleNext}
                 aria-label="Next bridal look"
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-ivory/90 border border-hairline text-espresso hover:bg-ivory flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-nocturne/85 border border-templegold/45 text-ivory hover:bg-templegold hover:text-nocturne flex items-center justify-center shadow-sm transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
               </button>
@@ -238,42 +243,47 @@ export default function LookbookSection({ onInquireLook }) {
 
             <div className="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
               <div className="space-y-4">
-                <span
-                  id="lightbox-category"
-                  className="inline-block text-[10px] uppercase tracking-[0.2em] font-semibold text-templegold-deep bg-sandalwood border border-templegold/40 px-3 py-1 rounded-full"
-                >
-                  {activeLook.categoryLabel}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span
+                    id="lightbox-category"
+                    className="inline-block text-[10px] uppercase tracking-[0.2em] font-semibold text-templegold bg-atelier border border-templegold/40 px-3 py-1 rounded-full"
+                  >
+                    {activeLook.categoryLabel}
+                  </span>
+                  <span className="text-[10px] uppercase tracking-[0.18em] text-sandstone">
+                    4K Resolution
+                  </span>
+                </div>
                 <h3
                   id="lightbox-title"
-                  className="font-serif text-2xl sm:text-3xl font-medium text-espresso leading-snug"
+                  className="font-serif text-2xl sm:text-3xl font-medium text-ivory leading-snug"
                 >
                   {activeLook.title}
                 </h3>
                 <p
                   id="lightbox-location"
-                  className="text-xs uppercase tracking-[0.16em] text-taupe font-medium"
+                  className="text-xs uppercase tracking-[0.16em] text-sandstone font-medium"
                 >
                   {activeLook.location}
                 </p>
-                <p id="lightbox-description" className="text-sm text-espresso/85 leading-relaxed pt-1">
+                <p id="lightbox-description" className="text-sm text-ivory/85 leading-relaxed pt-1">
                   {activeLook.description}
                 </p>
 
                 <div className="pt-4 border-t border-hairline space-y-2.5 text-xs sm:text-[13px]">
                   <div>
-                    <span className="text-taupe uppercase tracking-wider text-[10px] block">
+                    <span className="text-sandstone uppercase tracking-wider text-[10px] block">
                       Skin &amp; Makeup Finish
                     </span>
-                    <span id="lightbox-finish" className="font-medium text-espresso">
+                    <span id="lightbox-finish" className="font-medium text-ivory">
                       {activeLook.finish}
                     </span>
                   </div>
                   <div>
-                    <span className="text-taupe uppercase tracking-wider text-[10px] block">
+                    <span className="text-sandstone uppercase tracking-wider text-[10px] block">
                       Hair &amp; Draping Architecture
                     </span>
-                    <span id="lightbox-styling" className="font-medium text-espresso">
+                    <span id="lightbox-styling" className="font-medium text-ivory">
                       {activeLook.styling}
                     </span>
                   </div>
@@ -285,7 +295,7 @@ export default function LookbookSection({ onInquireLook }) {
                   id="lightbox-inquire-btn"
                   type="button"
                   onClick={handleInquire}
-                  className="w-full bg-sindoor hover:bg-sindoor-hover text-white text-xs font-semibold uppercase tracking-[0.16em] py-3.5 px-5 rounded-full transition-colors cursor-pointer"
+                  className="w-full bg-sindoor hover:bg-sindoor-hover text-white text-xs font-semibold uppercase tracking-[0.16em] py-3.5 px-5 rounded-full border border-templegold/30 transition-colors cursor-pointer"
                 >
                   Inquire About This Look
                 </button>
